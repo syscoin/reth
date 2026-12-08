@@ -22,7 +22,11 @@ reth-network-peers = { workspace = true, features = ["secp256k1"] }
 alloy-primitives.workspace = true
 alloy-rlp.workspace = true
 discv5 = { workspace = true, features = ["libp2p"] }
+# SYSCOIN: Reth uses libsecp256k1-backed ENRs, while discovery sessions use the updated RustCrypto implementation.
 enr.workspace = true
+enr-v5.workspace = true
+libp2p-identity = { workspace = true, features = ["secp256k1"] }
+multiaddr.workspace = true
 secp256k1.workspace = true
 
 # async/futures
