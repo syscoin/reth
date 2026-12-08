@@ -575,6 +575,7 @@ tower = "0.5"
 tower-http = "0.6"
 
 # p2p
+# SYSCOIN: Update the discovery crypto without changing the public key type of the Reth 2.5 networking API.
 discv5 = { version = "0.12", default-features = false }
 enr-v5 = { package = "enr", version = "0.14", default-features = false }
 libp2p-identity = { version = "0.3", default-features = false }

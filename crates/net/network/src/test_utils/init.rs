@@ -4,6 +4,7 @@ use std::net::SocketAddr;
 
 /// Obtains a `PeerId` from an ENR. In this case, the `PeerId` represents the public key contained
 /// in the ENR.
+/// SYSCOIN: Accept either compatible signing backend when its uncompressed key is a 64-byte peer ID.
 pub fn enr_to_peer_id<K: EnrKey>(enr: Enr<K>) -> PeerId
 where
     K::PublicKey: EnrPublicKey<RawUncompressed = [u8; 64]>,

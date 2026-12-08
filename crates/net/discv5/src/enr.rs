@@ -21,6 +21,7 @@ pub fn enr_to_discv4_id(enr: &discv5::Enr) -> Option<PeerId> {
 
 /// Converts a [`PeerId`] to a [`enr_v5::NodeId`].
 pub fn discv4_id_to_discv5_id(peer_id: PeerId) -> Result<NodeId, secp256k1::Error> {
+    // SYSCOIN: The NodeId bytes are the common wire identity across the two ENR APIs.
     Ok(::enr::NodeId::from(id2pk(peer_id)?).raw().into())
 }
 
