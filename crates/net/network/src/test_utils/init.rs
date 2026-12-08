@@ -1,10 +1,13 @@
-use enr::{k256::ecdsa::SigningKey, Enr, EnrPublicKey};
+use enr::{Enr, EnrKey, EnrPublicKey};
 use reth_network_peers::PeerId;
 use std::net::SocketAddr;
 
 /// Obtains a `PeerId` from an ENR. In this case, the `PeerId` represents the public key contained
 /// in the ENR.
-pub fn enr_to_peer_id(enr: Enr<SigningKey>) -> PeerId {
+pub fn enr_to_peer_id<K: EnrKey>(enr: Enr<K>) -> PeerId
+where
+    K::PublicKey: EnrPublicKey<RawUncompressed = [u8; 64]>,
+{
     // In the following tests, methods which accept a public key expect it to contain the public
     // key in its 64-byte encoded (uncompressed) form.
     enr.public_key().encode_uncompressed().into()
